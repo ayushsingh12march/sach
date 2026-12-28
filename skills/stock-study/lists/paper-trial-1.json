@@ -1,0 +1,23 @@
+{
+  "kind": "stocks",
+  "updated": "2026-12-28",
+  "about": "The 15 stocks and the Nifty 50 in paper trial 1. Locked: never edit.",
+  "items": [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS",
+    "SBIN.NS",
+    "ITC.NS",
+    "LT.NS",
+    "SUNPHARMA.NS",
+    "HINDUNILVR.NS",
+    "MARUTI.NS",
+    "TATASTEEL.NS",
+    "NTPC.NS",
+    "AXISBANK.NS",
+    "BHARTIARTL.NS",
+    "^NSEI"
+  ]
+}

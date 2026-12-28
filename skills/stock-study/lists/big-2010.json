@@ -1,0 +1,75 @@
+{
+  "kind": "stocks",
+  "updated": "2026-12-28",
+  "about": "Large NSE companies of about 2010, including ones that later collapsed. Rebuilt from memory, not an official index list.",
+  "items": [
+    "ACC.NS",
+    "AMBUJACEM.NS",
+    "AXISBANK.NS",
+    "BHARTIARTL.NS",
+    "BHEL.NS",
+    "BPCL.NS",
+    "CIPLA.NS",
+    "DLF.NS",
+    "GAIL.NS",
+    "GRASIM.NS",
+    "HCLTECH.NS",
+    "HDFCBANK.NS",
+    "HEROMOTOCO.NS",
+    "HINDALCO.NS",
+    "HINDUNILVR.NS",
+    "ICICIBANK.NS",
+    "IDEA.NS",
+    "INFY.NS",
+    "ITC.NS",
+    "JINDALSTEL.NS",
+    "KOTAKBANK.NS",
+    "LT.NS",
+    "M&M.NS",
+    "MARUTI.NS",
+    "NTPC.NS",
+    "ONGC.NS",
+    "PNB.NS",
+    "POWERGRID.NS",
+    "RCOM.NS",
+    "RELIANCE.NS",
+    "RELINFRA.NS",
+    "RPOWER.NS",
+    "SAIL.NS",
+    "SBIN.NS",
+    "SIEMENS.NS",
+    "SUNPHARMA.NS",
+    "SUZLON.NS",
+    "TMPV.NS",
+    "TATAPOWER.NS",
+    "TATASTEEL.NS",
+    "TCS.NS",
+    "UNITECH.NS",
+    "VEDL.NS",
+    "WIPRO.NS"
+  ],
+  "missing": [
+    "HDFC",
+    "IDFC",
+    "Jaiprakash Associates",
+    "Reliance Capital",
+    "Cairn India",
+    "Ranbaxy"
+  ],
+  "demergers": {
+    "TMPV.NS": [
+      "2025-10-14"
+    ],
+    "VEDL.NS": [
+      "2026-04-30"
+    ]
+  },
+  "checked_jumps": [
+    "IDEA.NS",
+    "PNB.NS",
+    "RCOM.NS",
+    "RELINFRA.NS",
+    "UNITECH.NS"
+  ],
+  "notes": "Demerger dates confirmed in news reports. checked_jumps: moves over 35% in a day whose neighbouring prices look like real trading; not confirmed one by one. Removing those five stocks does not change the conclusion."
+}

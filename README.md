@@ -38,9 +38,52 @@ Any amount. Any period. The Nifty 50, or a stock you name.
 
 **The likely reason:** these rules spend a lot of time out of the market, pay costs on every trade, and often miss the rebound. Many did soften the worst fall, which matters to some people.
 
-**Be fair to them:** these are today's large companies, which flatters holding. Idle cash earns nothing here. One fixed setting was tested for each rule. Picking the strongest stocks *against each other* is a different kind of momentum, with [better evidence in India](https://www.emerald.com/insight/content/doi/10.1108/jamr-11-2015-0081/full/html). We plan to test it next.
+**Be fair to them:** these are today's large companies, which flatters holding. Idle cash earns nothing here. One fixed setting was tested for each rule.
 
 Check it yourself: `python3 skills/stock-study/scripts/study.py test RELIANCE.NS TCS.NS`
+
+## Then we tested buying the strongest stocks. It won, but not by enough to trust.
+
+Every month, own the 10 best performers of the past year (skipping the latest month). 44 large companies of about 2010, **including ones that later collapsed**, 2011 to 2026, after costs:
+
+| | Return a year | Worst fall |
+|---|---|---|
+| **Strongest 10, swapped monthly** | **13.5%** | -42% |
+| Owning all 44 equally | 12.1% | -55% |
+
+**Why we don't call it proven:**
+- **It faded.** It was ahead by 2.7% a year in the first half and behind by 0.1% in the second.
+- **It depends on the setting.** We fixed 10 stocks before testing. Checked afterwards, 5 stocks made 9.2% and 15 made 15.4%.
+- **Luck could explain it.** It beat 84% of random 10-stock picks. We'd want at least 95%.
+- **Tax isn't included.** It replaces the whole portfolio about three times a year, so tax would take a real bite.
+
+**Real funds that do this, after fees,** 12 March 2021 to 24 December 2026:
+
+| Fund (direct, growth) | Return a year | Worst fall |
+|---|---|---|
+| UTI Nifty 200 Momentum 30 | 13.7% | **-31%** |
+| Motilal Oswal Nifty 500 | 12.3% | -19% |
+| UTI Nifty 50 | 10.4% | -17% |
+
+More return, much bigger falls, and it trailed both plain funds in 2022, 2025 and 2026. These funds are examples, not recommendations.
+
+<sub>The company list was rebuilt from memory, not from an official index. Six names had no price data: HDFC, IDFC, Jaiprakash Associates, Reliance Capital, Cairn India and Ranbaxy. That could move the result either way.</sub>
+
+Check it yourself: `python3 skills/stock-study/scripts/rank.py stocks` and `rank.py funds`
+
+## Use your own lists
+
+Every test runs on a [plain list](skills/stock-study/lists) you can change. Tell Claude "make a list of my bank stocks and test it", or:
+
+```bash
+cd skills/stock-study/scripts
+python3 lists.py new banks HDFCBANK ICICIBANK SBIN    # start a list
+python3 lists.py add banks AXISBANK                   # change it any time
+python3 study.py test --list banks                    # test it
+python3 lists.py new mine --from big-2010             # or start from ours
+```
+
+Your lists stay on your computer and survive updates. Each has a date and a short id, so two people can tell if they tested the same thing. Testing only today's winners will make almost anything look good.
 
 **Next proof:** a [30-day paper trial](PAPER_TRIAL.md) with the rules locked in advance. Results get posted, win or lose.
 
@@ -54,6 +97,8 @@ Check it yourself: `python3 skills/stock-study/scripts/study.py test RELIANCE.NS
 | 🔍 **Reality Check** | "Can I double my money in a year?" | ✅ **Works now** |
 | 📈 **Stock Study** | "What's the trend in TCS? Is it oversold?" using end-of-day prices | ✅ **Works now** |
 | 🧪 **Technique Test** | "Does the golden cross really work on Reliance?" | ✅ **Works now** |
+| 🏆 **Strongest Stocks Test** | "Does buying the best performers beat owning them all?" | ✅ **Works now** |
+| 📋 **Your lists** | "Add Infosys to my IT list and test it again" | ✅ **Works now** |
 | 📰 **News mood** | "What are people saying about this stock?" with sources, as context and not a signal | 🌱 Early version |
 | 🔗 **Kite connection** | "What's really driving my portfolio?" with live prices from your own account | 🔨 Next |
 | 🩺 **GTT Doctor** | "Could any of my GTTs sell at a loss?" | 🔨 Next |
@@ -75,6 +120,7 @@ Then just ask, in English, Hindi or Hinglish:
 - "How much can I make from ₹30,000 today?"
 - "Study TCS for me"
 - "Does RSI work on Infosys?"
+- "Make a list of my bank stocks and test it"
 - "Can I make 5% this week?"
 - "Is doubling my money in a year realistic?"
 - "Aaj 50,000 se kitna kama sakta hoon?"
@@ -121,10 +167,10 @@ Real numbers only, updated in [STATS.md](STATS.md), good or bad.
 
 - Uses daily closing prices, so it misses spikes within the day.
 - Some of Yahoo's old prices are wrong (one shows Reliance up 337% in a day). Sach flags suspicious jumps, and technique tests start from 2010.
-- Prices come from Yahoo Finance's public chart data, which can be blocked or change. You can use your own file: `--csv prices.csv` with `date,close` columns.
+- Stock prices come from Yahoo Finance's public chart data and fund prices from mfapi.in. Either can be blocked or change. You can use your own file: `--csv prices.csv` with `date,close` columns.
 - The Nifty 50 here excludes dividends. Costs and tax are not included.
 
-**Not investment advice.** This is an educational tool. It isn't SEBI-registered, doesn't recommend any security and can't predict prices. Not affiliated with NSE, Yahoo or Anthropic.
+**Not investment advice.** This is an educational tool. It isn't SEBI-registered, doesn't recommend any security and can't predict prices. Not affiliated with NSE, Yahoo, mfapi.in, any fund house or Anthropic.
 
 ---
 

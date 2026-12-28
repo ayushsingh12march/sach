@@ -4,6 +4,7 @@
   study.py look RELIANCE.NS                       trend, momentum, RSI, volatility
   study.py test RELIANCE.NS TCS.NS                each technique vs just holding, after costs
   study.py test RELIANCE.NS --since 2026-12-29    paper trade: results only from that date
+  study.py test --list paper-trial-1              every stock in a list
 
 The rules are textbook versions with fixed settings. They are not tuned to look good.
 Read-only. Not a recommendation. Needs the reality-check skill next to it (shared price loader).
@@ -124,12 +125,21 @@ def look(rows):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["look", "test"]); p.add_argument("symbols", nargs="+")
+    p.add_argument("command", choices=["look", "test"]); p.add_argument("symbols", nargs="*")
+    p.add_argument("--list", help="use a list, see lists.py")
     p.add_argument("--start", default="2010-01-01", help="ignore older prices; many are unreliable")
     p.add_argument("--allow-jumps", action="store_true", help="keep stocks with one-day moves over 35%%")
     p.add_argument("--since", help="YYYY-MM-DD"); p.add_argument("--json", action="store_true")
     p.add_argument("--csv", action="store_true", help="symbols are CSV files with date,close")
     a = p.parse_args(argv)
+    if a.list:
+        import lists
+        try: lst = lists.load(a.list)
+        except (DataError, OSError, ValueError) as e: sys.exit("error: %s" % e)
+        if lst["kind"] != "stocks": sys.exit("error: %s is a list of funds. Use rank.py funds" % a.list)
+        print("List: %s, updated %s, id %s" % (a.list, lst["updated"], lists.fingerprint(lst)), file=sys.stderr)
+        a.symbols += [x for x in lst["items"] if x not in a.symbols]
+    if not a.symbols: p.error("give a symbol or --list NAME")
     res, failed = {}, 0
     for n, sym in enumerate(a.symbols):
         try:
