@@ -1,7 +1,7 @@
 {
   "name": "sach",
-  "version": "0.2.0",
-  "description": "The truth about your money goals, from real Indian market history. Read-only, no stock tips.",
+  "version": "0.3.0",
+  "description": "The truth about your money goals, from real Indian market history. Studies stocks and tests trading techniques. Read-only, no stock tips.",
   "author": { "name": "ayushsingh12march" },
   "license": "MIT"
 }

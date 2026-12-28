@@ -76,6 +76,11 @@ def clean(rows):
     return rows
 
 
+def jumps(rows, limit=.35):
+    """One-day moves too big to trust without checking: often a bad price or a missed split."""
+    return [(b[0], b[1] / a[1] - 1) for a, b in zip(rows, rows[1:]) if abs(b[1] / a[1] - 1) > limit]
+
+
 def parse_yahoo(doc):
     res = doc["chart"]["result"][0]
     ind = res["indicators"]
@@ -204,10 +209,14 @@ def main(argv=None):
         else:
             s, gain, out = report(a.have, a.want, a.days, name, rows)
             extra, line = {"gain": gain}, card(gain, a.days, name, s)
+        bad = jumps(rows)
+        if bad:
+            out.append("Warning: %d suspicious price jump%s (first on %s, %+.0f%%). Check the data before trusting this." % (
+                len(bad), "" if len(bad) == 1 else "s", bad[0][0], bad[0][1] * 100))
     except (DataError, OSError, ValueError) as e:
         sys.exit("error: %s" % e)
     if a.json:
-        print(json.dumps(dict(s, **extra, days=a.days, name=name, first=rows[0][0], last=rows[-1][0])))
+        print(json.dumps(dict(s, **extra, days=a.days, name=name, first=rows[0][0], last=rows[-1][0], suspicious=len(bad))))
     else:
         print("\n".join(out)); print(); print(line)
 

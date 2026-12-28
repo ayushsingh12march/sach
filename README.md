@@ -23,6 +23,27 @@ Everyone asks. Few people answer honestly. Sach does:
 
 Any amount. Any period. The Nifty 50, or a stock you name.
 
+## We tested 5 famous trading techniques. Holding won 74 of 75 times.
+
+15 big Indian stocks, 2011 to 2026, after costs:
+
+| Technique | Typical return a year | Beat just holding |
+|---|---|---|
+| **Just holding** | **12.0%** | |
+| Golden cross (50/200-day) | 6.0% | 1 of 15 |
+| 12-month momentum | 5.6% | 0 of 15 |
+| Above 200-day average | 4.2% | 0 of 15 |
+| 55-day breakout | 2.4% | 0 of 15 |
+| RSI dip (buy below 30) | 0.9% | 0 of 15 |
+
+**The likely reason:** these rules spend a lot of time out of the market, pay costs on every trade, and often miss the rebound. Many did soften the worst fall, which matters to some people.
+
+**Be fair to them:** these are today's large companies, which flatters holding. Idle cash earns nothing here. One fixed setting was tested for each rule. Picking the strongest stocks *against each other* is a different kind of momentum, with [better evidence in India](https://www.emerald.com/insight/content/doi/10.1108/jamr-11-2015-0081/full/html). We plan to test it next.
+
+Check it yourself: `python3 skills/stock-study/scripts/study.py test RELIANCE.NS TCS.NS`
+
+**Next proof:** a [30-day paper trial](PAPER_TRIAL.md) with the rules locked in advance. Results get posted, win or lose.
+
 ## The vision
 
 **Connect your Kite. Ask anything. Get the truth. Stay in control.**
@@ -31,9 +52,11 @@ Any amount. Any period. The Nifty 50, or a stock you name.
 |---|---|---|
 | 🎯 **Today's Range** | "What could ₹50,000 become this month?" | ✅ **Works now** |
 | 🔍 **Reality Check** | "Can I double my money in a year?" | ✅ **Works now** |
+| 📈 **Stock Study** | "What's the trend in TCS? Is it oversold?" using end-of-day prices | ✅ **Works now** |
+| 🧪 **Technique Test** | "Does the golden cross really work on Reliance?" | ✅ **Works now** |
+| 📰 **News mood** | "What are people saying about this stock?" with sources, as context and not a signal | 🌱 Early version |
 | 🔗 **Kite connection** | "What's really driving my portfolio?" with live prices from your own account | 🔨 Next |
 | 🩺 **GTT Doctor** | "Could any of my GTTs sell at a loss?" | 🔨 Next |
-| 📰 **News and mood** | "Why is this stock falling, and what are people saying?" with a source for every claim | 🗓 Planned |
 | 🧾 **Asli P&L** | "Is this loss real, or a bonus that isn't showing yet?" | 🗓 Planned |
 | ✋ **Order drafts** | "Prepare this order." Sach drafts it, **you approve it in Kite** | 🗓 Planned |
 | 🤖 **Your rules, on autopilot** | "Invest ₹5,000 in an index fund every month," with your limits and a stop button | 🔭 Exploring, subject to SEBI rules |
@@ -50,6 +73,8 @@ Any amount. Any period. The Nifty 50, or a stock you name.
 Then just ask, in English, Hindi or Hinglish:
 
 - "How much can I make from ₹30,000 today?"
+- "Study TCS for me"
+- "Does RSI work on Infosys?"
 - "Can I make 5% this week?"
 - "Is doubling my money in a year realistic?"
 - "Aaj 50,000 se kitna kama sakta hoon?"
@@ -95,6 +120,7 @@ Real numbers only, updated in [STATS.md](STATS.md), good or bad.
 ## Limits
 
 - Uses daily closing prices, so it misses spikes within the day.
+- Some of Yahoo's old prices are wrong (one shows Reliance up 337% in a day). Sach flags suspicious jumps, and technique tests start from 2010.
 - Prices come from Yahoo Finance's public chart data, which can be blocked or change. You can use your own file: `--csv prices.csv` with `date,close` columns.
 - The Nifty 50 here excludes dividends. Costs and tax are not included.
 
