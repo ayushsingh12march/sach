@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Reality Check: how often has the market made the gain you want, in the time you have?
 
-  reality.py --have 30000 --want 33000 --days 1
+  reality.py --have 30000 --want 33000 --days 1        is this goal realistic?
+  reality.py --have 30000 --days 1                     what could it become? (a range)
   reality.py --have 30000 --want 33000 --days 21 --symbol RELIANCE.NS
   reality.py --have 100 --want 110 --days 5 --csv prices.csv      (columns: date,close)
 
@@ -37,6 +38,19 @@ def windows(closes, days, gain):
         raise DataError("not enough price history for %d days" % days)
     return {"windows": total, "separate": len(closes[1:]) // days, "up": up, "down": down,
             "best": best, "worst": worst}
+
+
+def spread(closes, days):
+    """Where a holding ended up after `days` days, for every start day, from worst to best."""
+    if days < 1:
+        raise ValueError("days must be at least 1")
+    r = sorted(b / a - 1 for a, b in zip(closes, closes[days:]))
+    if len(r) < 20:
+        raise DataError("not enough price history for a range over %d days" % days)
+    at = lambda p: r[int(p * (len(r) - 1) + 1e-9)]
+    return {"windows": len(r), "separate": (len(closes) - 1) // days, "bad": at(.05), "low": at(.25),
+            "middle": at(.5), "high": at(.75), "good": at(.95), "worst": r[0], "best": r[-1],
+            "rose": sum(x > 0 for x in r) / len(r)}
 
 
 def years_needed(ratio, rate):
@@ -133,6 +147,31 @@ def report(have, want, days, name, rows):
     return s, gain, out
 
 
+def range_report(have, days, name, rows):
+    s = spread([c for _, c in rows], days)
+    t = "1 trading day" if days == 1 else "%d trading days" % days
+    m = lambda x: "%+.2f%% (%s%s)" % (x * 100, "+" if x >= 0 else "-", format(abs(round(have * x)), ","))
+    out = ["Nobody can tell you what it will make. Here is what %s usually did in %s." % (
+               name[0].lower() + name[1:] if name.startswith("The ") else name, t),
+           "Very good (best 1 in 20): %s or better." % m(s["good"]),
+           "Typical (middle half): %s to %s." % (m(s["low"]), m(s["high"])),
+           "Very bad (worst 1 in 20): %s or worse." % m(s["bad"]),
+           "Best and worst ever here: %s / %s." % (m(s["best"]), m(s["worst"])),
+           "It ended higher %.0f%% of the time (%s periods)." % (s["rose"] * 100, format(s["windows"], ",")),
+           "Data: daily closes, %s to %s. Past results, not a forecast. Costs and tax not included." % (
+               rows[0][0], rows[-1][0])]
+    if days > 1:
+        out.append("Note: periods overlap; only about %d are fully separate." % s["separate"])
+    if s["separate"] < 30:
+        out.append("Warning: too little history for this period. Treat the range as a rough guide.")
+    return s, out
+
+
+def range_card(days, name, s):
+    return "TODAY'S RANGE | %s over %d trading day%s | Typical: %+.2f%% to %+.2f%% | Very good: %+.2f%% | Very bad: %+.2f%%" % (
+        name, days, "" if days == 1 else "s", s["low"] * 100, s["high"] * 100, s["good"] * 100, s["bad"] * 100)
+
+
 def card(gain, days, name, s):
     """Percentages only: no rupee amounts, so it is safe to share."""
     return "REALITY CHECK | %+.1f%% in %d trading day%s | %s did it: %s | Fell as much: %s" % (
@@ -143,27 +182,34 @@ def card(gain, days, name, s):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--have", type=float, required=True)
-    p.add_argument("--want", type=float, required=True)
+    p.add_argument("--want", type=float, help="leave out to see the usual range instead")
     p.add_argument("--days", type=int, required=True)
     p.add_argument("--symbol", default="^NSEI")
     p.add_argument("--name")
     p.add_argument("--csv")
     p.add_argument("--json", action="store_true")
     a = p.parse_args(argv)
-    if not (math.isfinite(a.have) and math.isfinite(a.want) and 0 < a.have < a.want):
-        p.error("--want must be more than --have, and both above zero")
+    if not (math.isfinite(a.have) and a.have > 0):
+        p.error("--have must be above zero")
+    if a.want is not None and not (math.isfinite(a.want) and a.want > a.have):
+        p.error("--want must be more than --have")
     if a.days < 1:
         p.error("--days must be at least 1")
     try:
         rows = read_csv(a.csv) if a.csv else fetch(a.symbol)
         name = a.name or ("This data" if a.csv else "The Nifty 50" if a.symbol == "^NSEI" else a.symbol)
-        s, gain, out = report(a.have, a.want, a.days, name, rows)
+        if a.want is None:
+            s, out = range_report(a.have, a.days, name, rows)
+            extra, line = {}, range_card(a.days, name, s)
+        else:
+            s, gain, out = report(a.have, a.want, a.days, name, rows)
+            extra, line = {"gain": gain}, card(gain, a.days, name, s)
     except (DataError, OSError, ValueError) as e:
         sys.exit("error: %s" % e)
     if a.json:
-        print(json.dumps(dict(s, gain=gain, days=a.days, name=name, first=rows[0][0], last=rows[-1][0])))
+        print(json.dumps(dict(s, **extra, days=a.days, name=name, first=rows[0][0], last=rows[-1][0])))
     else:
-        print("\n".join(out)); print(); print(card(gain, a.days, name, s))
+        print("\n".join(out)); print(); print(line)
 
 
 if __name__ == "__main__":

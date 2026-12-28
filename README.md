@@ -2,26 +2,43 @@
 
 <h1 align="center">Sach (सच)</h1>
 <p align="center"><b>Everyone sells you stock tips. This tells you the truth.</b><br>
-Claude skills for Indian investors. Read-only. No tips. No API key.</p>
+An honest money co-pilot for Indian investors, inside Claude.</p>
 <p align="center">
 <a href="https://github.com/ayushsingh12march/sach/actions/workflows/tests.yml"><img src="https://github.com/ayushsingh12march/sach/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
 <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT licence">
 <img src="https://img.shields.io/badge/python-3.9%2B%2C%20no%20dependencies-blue" alt="Python 3.9+, no dependencies">
 </p>
 
-> *"Can I turn ₹30,000 into ₹33,000 today?"*
+## "How much can I make from ₹30,000 today?"
 
-A real question, put to an AI. It refused, and showed why. That answer was more useful than any tip, so it became a skill.
+Everyone asks. Few people answer honestly. Sach does:
 
-```text
-Extremely rare.
-You need +10.0% in 1 trading day.
-The Nifty 50 reached that: <0.1% of the time (1 of 4,727).
-The Nifty 50 fell that much: <0.1% of the time (2 of 4,727).
-Best and worst result over 1 trading day: +17.7% / -13.0%.
-At a steady 8-12% a year (not guaranteed) it takes about 10 months to 15 months.
-Data: daily closes, 2007-09-17 to 2026-12-24. Past results, not a forecast. Costs and tax not included.
-```
+| Kind of day | ₹30,000 changes by |
+|---|---|
+| 🟢 Very good (best 1 in 20) | **+₹559** or better |
+| ⚪ Typical (middle half) | **-₹157 to +₹195** |
+| 🔴 Very bad (worst 1 in 20) | **-₹546** or worse |
+
+<sub>If it moved like the Nifty 50 did on 4,727 trading days, 2007 to 2026. Past results, not a forecast. Before costs and tax.</sub>
+
+Any amount. Any period. The Nifty 50, or a stock you name.
+
+## The vision
+
+**Connect your Kite. Ask anything. Get the truth. Stay in control.**
+
+| | What you'll be able to ask | Status |
+|---|---|---|
+| 🎯 **Today's Range** | "What could ₹50,000 become this month?" | ✅ **Works now** |
+| 🔍 **Reality Check** | "Can I double my money in a year?" | ✅ **Works now** |
+| 🔗 **Kite connection** | "What's really driving my portfolio?" with live prices from your own account | 🔨 Next |
+| 🩺 **GTT Doctor** | "Could any of my GTTs sell at a loss?" | 🔨 Next |
+| 📰 **News and mood** | "Why is this stock falling, and what are people saying?" with a source for every claim | 🗓 Planned |
+| 🧾 **Asli P&L** | "Is this loss real, or a bonus that isn't showing yet?" | 🗓 Planned |
+| ✋ **Order drafts** | "Prepare this order." Sach drafts it, **you approve it in Kite** | 🗓 Planned |
+| 🤖 **Your rules, on autopilot** | "Invest ₹5,000 in an index fund every month," with your limits and a stop button | 🔭 Exploring, subject to SEBI rules |
+
+**Today, Sach is read-only and can't place trades.** If that changes, nothing will trade without rules or approval from you.
 
 ## Install in Claude Code
 
@@ -32,15 +49,18 @@ Data: daily closes, 2007-09-17 to 2026-12-24. Past results, not a forecast. Cost
 
 Then just ask, in English, Hindi or Hinglish:
 
+- "How much can I make from ₹30,000 today?"
 - "Can I make 5% this week?"
 - "Is doubling my money in a year realistic?"
+- "Aaj 50,000 se kitna kama sakta hoon?"
 - "30 hazaar ko 33 hazaar banana hai, ek mahine mein. Possible hai?"
 
 No Claude? The script works on its own:
 
 ```bash
 git clone https://github.com/ayushsingh12march/sach && cd sach
-python3 skills/reality-check/scripts/reality.py --have 30000 --want 33000 --days 1
+python3 skills/reality-check/scripts/reality.py --have 30000 --days 1                # the usual range
+python3 skills/reality-check/scripts/reality.py --have 30000 --want 33000 --days 1   # a target
 ```
 
 ## How realistic is your goal?
@@ -61,18 +81,12 @@ python3 skills/reality-check/scripts/reality.py --have 30000 --want 33000 --days
 
 - **Every number comes from a tested script,** not from the AI's memory. Run it yourself and compare.
 - **It shows the falls next to the gains.** Most people only show you one.
-- **It can't trade.** There is no order-placing code in this repo.
+- **It can't trade today.** There is no order-placing code in this repo.
 - **Your money stays private.** Your amounts aren't sent to the price source, and share cards show percentages only. What you type to Claude is covered by Claude's own privacy terms.
 
-## Roadmap
+## Help shape it
 
-| Skill | What it tells you | Status |
-|---|---|---|
-| **Reality Check** | Is this goal realistic? | ✅ Ready |
-| **GTT Doctor** | What will my GTT really do, and could it sell at a loss? | Next |
-| **Asli P&L** | Is this loss real, or just a bonus or split not showing yet? | Planned |
-
-Want one sooner? [Open an issue](https://github.com/ayushsingh12march/sach/issues) and say why.
+Which feature should come first? [Open an issue](https://github.com/ayushsingh12march/sach/issues) and say why.
 
 ## Stats
 

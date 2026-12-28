@@ -2,5 +2,5 @@
   "name": "sach",
   "owner": { "name": "ayushsingh12march" },
   "description": "Honest money skills for Indian investors",
-  "plugins": [{ "name": "sach", "source": "./", "description": "Reality Check: is your market goal realistic? Answers from real history, not opinion." }]
+  "plugins": [{ "name": "sach", "source": "./", "description": "What could your money become, and is your goal realistic? Answers from real history, good days and bad." }]
 }

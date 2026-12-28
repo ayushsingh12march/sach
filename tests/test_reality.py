@@ -23,6 +23,28 @@ class Windows(unittest.TestCase):
         with self.assertRaises(r.DataError): r.windows([1, 2], 5, .1)
 
 
+class Range(unittest.TestCase):
+    def closes(self):                      # daily moves of -10%, -9% ... +10%: 21 in all
+        c = [100.0]
+        for k in range(-10, 11): c.append(c[-1] * (1 + k / 100))
+        return c
+
+    def test_by_hand(self):
+        s = r.spread(self.closes(), 1)
+        for key, want in (("worst", -.10), ("bad", -.09), ("low", -.05), ("middle", 0), ("high", .05), ("good", .09), ("best", .10)):
+            self.assertAlmostEqual(s[key], want, msg=key)
+        self.assertEqual(s["windows"], 21); self.assertAlmostEqual(s["rose"], 10 / 21)
+
+    def test_too_short(self):
+        with self.assertRaises(r.DataError): r.spread([1, 2, 3], 1)
+
+    def test_text_and_card(self):
+        rows = [("2026-01-%02d" % (i + 1), c) for i, c in enumerate(self.closes())]
+        s, out = r.range_report(12345, 1, "The Nifty 50", rows)
+        self.assertIn("+9.00% (+1,111)", out[1]); self.assertIn("-9.00% (-1,111)", out[3])
+        self.assertNotIn("1,111", r.range_card(1, "The Nifty 50", s))
+
+
 class Rest(unittest.TestCase):
     def test_years(self):
         self.assertAlmostEqual(r.years_needed(1.21, .10), 2)
